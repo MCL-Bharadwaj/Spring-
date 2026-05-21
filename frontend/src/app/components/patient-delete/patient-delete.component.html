@@ -1,0 +1,18 @@
+<div class="container">
+  <h2>Delete Patient</h2>
+
+  <div *ngIf="patient">
+    <p><strong>Registration Number:</strong> {{ patient.registrationNumber }}</p>
+    <p><strong>Patient Name:</strong> {{ patient.patientName }}</p>
+    <p><strong>Age:</strong> {{ patient.age }}</p>
+    <p><strong>Blood Group:</strong> {{ patient.bloodGroup }}</p>
+    <p><strong>Gender:</strong> {{ patient.gender }}</p>
+    <p><strong>Ward Number:</strong> {{ patient.wardNumber }}</p>
+    <p><strong>Doctor Name:</strong> {{ patient.doctorName }}</p>
+
+    <button class="danger" (click)="confirmDelete()">Confirm Delete</button>
+    <button class="secondary" (click)="cancel()">Cancel</button>
+  </div>
+
+  <p [class.message-error]="isError" [class.message-success]="!isError && message">{{ message }}</p>
+</div>

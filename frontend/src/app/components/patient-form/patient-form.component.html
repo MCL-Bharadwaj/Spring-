@@ -1,0 +1,37 @@
+<div class="container">
+  <h2>{{ isEdit ? 'Edit Patient' : 'Add New Patient' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>Registration Number</label>
+    <input type="text" formControlName="registrationNumber" [readonly]="isEdit" />
+
+    <label>Patient Name</label>
+    <input type="text" formControlName="patientName" />
+
+    <label>Age</label>
+    <input type="number" formControlName="age" />
+
+    <label>Blood Group</label>
+    <select formControlName="bloodGroup">
+      <option value="">Select blood group</option>
+      <option *ngFor="let bg of bloodGroups" [value]="bg">{{ bg }}</option>
+    </select>
+
+    <label>Gender</label>
+    <select formControlName="gender">
+      <option value="">Select gender</option>
+      <option *ngFor="let gender of genders" [value]="gender">{{ gender }}</option>
+    </select>
+
+    <label>Ward Number</label>
+    <input type="text" formControlName="wardNumber" />
+
+    <label>Doctor Name</label>
+    <input type="text" formControlName="doctorName" />
+
+    <button type="submit">{{ isEdit ? 'Update' : 'Create' }}</button>
+    <button type="button" class="secondary" (click)="cancel()">Cancel</button>
+  </form>
+
+  <p [class.message-error]="isError" [class.message-success]="!isError && message">{{ message }}</p>
+</div>
