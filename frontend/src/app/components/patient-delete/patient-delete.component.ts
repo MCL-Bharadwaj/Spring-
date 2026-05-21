@@ -4,9 +4,10 @@ import { Patient } from '../../models/patient.model';
 import { PatientService } from '../../services/patient.service';
 
 @Component({
-  selector: 'app-patient-delete',
-  templateUrl: './patient-delete.component.html',
-  styleUrls: ['./patient-delete.component.css']
+    selector: 'app-patient-delete',
+    templateUrl: './patient-delete.component.html',
+    styleUrls: ['./patient-delete.component.css'],
+    standalone: false
 })
 export class PatientDeleteComponent implements OnInit {
   patient?: Patient;

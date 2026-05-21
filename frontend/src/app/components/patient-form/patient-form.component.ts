@@ -5,9 +5,10 @@ import { PatientService } from '../../services/patient.service';
 import { Patient } from '../../models/patient.model';
 
 @Component({
-  selector: 'app-patient-form',
-  templateUrl: './patient-form.component.html',
-  styleUrls: ['./patient-form.component.css']
+    selector: 'app-patient-form',
+    templateUrl: './patient-form.component.html',
+    styleUrls: ['./patient-form.component.css'],
+    standalone: false
 })
 export class PatientFormComponent implements OnInit {
   isEdit = false;

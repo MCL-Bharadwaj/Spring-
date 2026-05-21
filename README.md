@@ -1,6 +1,6 @@
 # Hospital Patient Management System
 
-A full-stack hospital patient management application with a Spring Boot REST backend and Angular 17 frontend.
+A full-stack hospital patient management application with a Spring Boot REST backend and Angular 19 frontend.
 
 ## Prerequisites
 - Java 17+

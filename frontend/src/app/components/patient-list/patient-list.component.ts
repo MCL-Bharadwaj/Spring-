@@ -5,9 +5,10 @@ import { AuthService } from '../../services/auth.service';
 import { PatientService } from '../../services/patient.service';
 
 @Component({
-  selector: 'app-patient-list',
-  templateUrl: './patient-list.component.html',
-  styleUrls: ['./patient-list.component.css']
+    selector: 'app-patient-list',
+    templateUrl: './patient-list.component.html',
+    styleUrls: ['./patient-list.component.css'],
+    standalone: false
 })
 export class PatientListComponent implements OnInit {
   patients: Patient[] = [];
