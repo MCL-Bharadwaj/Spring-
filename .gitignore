@@ -1,0 +1,10 @@
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Maven
+backend/target/
+
+# IDE/OS
+.DS_Store
+*.log

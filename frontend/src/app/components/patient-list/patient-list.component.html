@@ -1,0 +1,49 @@
+<div class="container">
+  <h2>Patient List</h2>
+
+  <div>
+    <button (click)="addPatient()">Add New Patient</button>
+    <button class="secondary" (click)="logout()">Logout</button>
+  </div>
+
+  <p [class.message-error]="isError" [class.message-success]="!isError && message">{{ message }}</p>
+
+  <table>
+    <thead>
+    <tr>
+      <th>Registration Number</th>
+      <th>Patient Name</th>
+      <th>Age</th>
+      <th>Blood Group</th>
+      <th>Gender</th>
+      <th>Ward Number</th>
+      <th>Doctor Name</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let patient of patients">
+      <td>{{ patient.registrationNumber }}</td>
+      <td>{{ patient.patientName }}</td>
+      <td>{{ patient.age }}</td>
+      <td>{{ patient.bloodGroup }}</td>
+      <td>{{ patient.gender }}</td>
+      <td>{{ patient.wardNumber }}</td>
+      <td>{{ patient.doctorName }}</td>
+      <td>
+        <button (click)="editPatient(patient.id)">Edit</button>
+        <button class="danger" (click)="deletePatient(patient.id)">Delete</button>
+      </td>
+    </tr>
+    <tr *ngIf="patients.length === 0">
+      <td colspan="8">No patients found.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <div class="pagination">
+    <button (click)="loadPatients(page - 1)" [disabled]="page === 0">Previous</button>
+    <button *ngFor="let p of pageNumbers()" (click)="loadPatients(p)" [disabled]="p === page">{{ p + 1 }}</button>
+    <button (click)="loadPatients(page + 1)" [disabled]="page >= totalPages - 1 || totalPages === 0">Next</button>
+  </div>
+</div>
