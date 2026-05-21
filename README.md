@@ -10,7 +10,7 @@ A full-stack hospital patient management application with a Spring Boot REST bac
 
 ## Run Backend
 ```bash
-cd /home/runner/work/Spring-/Spring-/backend
+cd backend
 mvn spring-boot:run
 ```
 Backend runs on `http://localhost:8080`.
@@ -22,7 +22,7 @@ Use JDBC URL: `jdbc:h2:mem:hospitaldb`
 
 ## Run Frontend
 ```bash
-cd /home/runner/work/Spring-/Spring-/frontend
+cd frontend
 npm install
 npm run start
 ```
